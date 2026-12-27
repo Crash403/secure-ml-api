@@ -1,7 +1,8 @@
 # Progress
 ## Stages
 - [x] 1 train + serve: 10 tests pass, spam F1 0.9237 (docs/evidence/stage1.txt)
-- [ ] 2-10
+- [x] 2 hardened image (docs/evidence/stage2.txt)
+- [ ] 3-10
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib
 - Deduplicate before split (5574 -> 5160)
@@ -17,4 +18,4 @@ pydantic 2.14.4, uvicorn 0.56.0, pytest 9.2.0, httpx2 2.18.1 (see uv.lock)
 - No auth or rate limit; threshold untuned
 - Docker socket permission (check before Stage 2)
 ## Next command
-docker info
+Stage 3: local scanning
