@@ -18,7 +18,7 @@ RUN python -c 'import zipfile; zipfile.ZipFile("data/sms.zip").extract("SMSSpamC
  && .venv/bin/python -m app.train
 
 # ---- runtime: no uv, pip, dataset or tests ----
-FROM ${PYTHON_IMAGE}
+FROM ${PYTHON_IMAGE} AS runtime
 RUN python -m pip uninstall -y pip \
  && groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app

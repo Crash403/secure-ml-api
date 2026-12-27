@@ -3,3 +3,4 @@
 - Disable /docs outside dev
 - Rate limiting
 - Sign the model artifact instead of only hashing it
+- Shrink the runtime image (592MB)

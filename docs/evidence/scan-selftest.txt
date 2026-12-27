@@ -1,0 +1,3 @@
+BLOCKED gitleaks
+BLOCKED semgrep
+BLOCKED trivy

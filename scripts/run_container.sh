@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-IMG=${1:-secure-ml-api:stage2}
+IMG=${1:-secure-ml-api:local}
 # Record the model hash right after build, then inject it at run time
 HASH=$(docker run --rm --network none "$IMG" \
   python -c 'print(open("models/model.sha256").read().strip())')
