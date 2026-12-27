@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/crash/secure-ml-api/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/crash/secure-ml-api
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/test_api.py::test_predict PASSED                                   [ 10%]
+tests/test_api.py::test_rejects_bad_input[body0] PASSED                  [ 20%]
+tests/test_api.py::test_rejects_bad_input[body1] PASSED                  [ 30%]
+tests/test_api.py::test_rejects_bad_input[body2] PASSED                  [ 40%]
+tests/test_api.py::test_rejects_bad_input[body3] PASSED                  [ 50%]
+tests/test_api.py::test_rejects_bad_input[body4] PASSED                  [ 60%]
+tests/test_api.py::test_rejects_bad_input[body5] PASSED                  [ 70%]
+tests/test_api.py::test_rejects_huge_body PASSED                         [ 80%]
+tests/test_api.py::test_rejects_tampered_model PASSED                    [ 90%]
+tests/test_api.py::test_rejects_untrusted_type PASSED                    [100%]
+
+============================== 10 passed in 0.91s ==============================
+{
+  "rows": 5574,
+  "unique": 5160,
+  "test_size": 1032,
+  "spam_precision": 0.903,
+  "spam_recall": 0.9453,
+  "spam_f1": 0.9237,
+  "confusion_tn_fp_fn_tp": [
+    891,
+    13,
+    7,
+    121
+  ]
+}
