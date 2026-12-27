@@ -1,15 +1,16 @@
 # Progress
 
 ## Done
+- CI gates: an unsafe commit was blocked (docs/evidence/ci-blocked.png)
 - Train and serve: 10 tests pass, spam F1 0.9237 (docs/evidence/tests.txt)
 - Hardened image: non-root, read-only at run time, 592MB (docs/evidence/container.txt)
 - Local scanning: secret, SAST, dependency and image gates, each shown to catch a planted problem (docs/evidence/scan.txt, scan-selftest.txt)
 
 ## In progress
-- CI gates on GitHub Actions
+- Kubernetes on Minikube
 
 ## Planned
-- Kubernetes on Minikube, Terraform on AWS, monitoring, Falco, adversarial testing, README
+- Terraform on AWS, monitoring, Falco, adversarial testing, README
 
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib
