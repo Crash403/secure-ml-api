@@ -1,21 +1,32 @@
 # Progress
-## Stages
-- [x] 1 train + serve: 10 tests pass, spam F1 0.9237 (docs/evidence/stage1.txt)
-- [x] 2 hardened image (docs/evidence/stage2.txt)
-- [ ] 3-10
+
+## Done
+- Train and serve: 10 tests pass, spam F1 0.9237 (docs/evidence/tests.txt)
+- Hardened image: non-root, read-only at run time, 592MB (docs/evidence/container.txt)
+- Local scanning: secret, SAST, dependency and image gates, each shown to catch a planted problem (docs/evidence/scan.txt, scan-selftest.txt)
+
+## In progress
+- CI gates on GitHub Actions
+
+## Planned
+- Kubernetes on Minikube, Terraform on AWS, monitoring, Falco, adversarial testing, README
+
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib
-- Deduplicate before split (5574 -> 5160)
+- Deduplicate before the train/test split (5574 -> 5160)
 - CI fails on HIGH/CRITICAL and any leaked secret
-- Read-only FS enforced at runtime
-- Minikube with a NetworkPolicy-enforcing CNI; show blocked traffic
-- Stage 9 baseline = Stage 1 sklearn model
+- Image gate fails only on fixable findings; 53 unfixed HIGH, 0 CRITICAL in the Debian base
+- Read-only filesystem enforced at run time
+- Kubernetes needs a NetworkPolicy-enforcing CNI, with blocked traffic shown
+- Adversarial testing baseline is the scikit-learn model
+
 ## Pinned
-Python 3.14, scikit-learn 1.10.0, skops 0.16.0, fastapi 0.168.0,
-pydantic 2.14.4, uvicorn 0.56.0, pytest 9.2.0, httpx2 2.18.1 (see uv.lock)
+- Python 3.14; Python packages in uv.lock
+- Base images by digest in Dockerfile; scanners by digest in scripts/scanners.env
+
 ## Open issues
-- Model hash sits beside the model
+- Model hash is read from the same image as the model
 - No auth or rate limit; threshold untuned
-- Docker socket permission (check before Stage 2)
+
 ## Next command
-Stage 3: local scanning
+git switch main && git pull

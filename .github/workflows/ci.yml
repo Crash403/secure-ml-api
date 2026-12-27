@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # gitleaks scans history
-      - run: docker build -t secure-ml-api:stage2 .
+      - run: docker build -t secure-ml-api:local .
       - run: bash scripts/scan_selftest.sh
       - run: bash scripts/scan.sh
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
