@@ -1,0 +1,6 @@
+Spam let through out of 128 (missed unaltered + caught spam that evaded)
+model                    unaltered homoglyph  typo spacing
+sklearn_clean                    7        36    20      20
+sklearn_adversarial              7        17    10      17
+distilbert_clean                 3        34     8      34
+distilbert_adversarial          14        16    16      21
