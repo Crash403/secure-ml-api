@@ -1,0 +1,9 @@
+driver:
+  kind: modern_ebpf
+  modernEbpf:
+    leastPrivileged: true
+tty: true
+falcoctl:
+  artifact:
+    install: {enabled: false}
+    follow: {enabled: false}
