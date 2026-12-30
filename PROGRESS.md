@@ -1,6 +1,7 @@
 # Progress
 
 ## Done
+- Runtime detection: Falco alerts on a shell inside the pod (docs/evidence/falco-alert.txt)
 - Monitoring: latency, errors and predictions in Grafana (docs/evidence/grafana.png)
 - Kubernetes: restricted pod, NetworkPolicy shown blocking traffic (docs/evidence/kubernetes.txt)
 - CI gates: an unsafe commit was blocked (docs/evidence/ci-blocked.png)
@@ -9,10 +10,10 @@
 - Local scanning: secret, SAST, dependency and image gates, each shown to catch a planted problem (docs/evidence/scan.txt, scan-selftest.txt)
 
 ## In progress
-- Falco runtime detection
+- Adversarial testing
 
 ## Planned
-- Adversarial testing, README, then Terraform on AWS
+- README, then Terraform on AWS
 
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib
