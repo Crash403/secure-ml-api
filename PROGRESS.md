@@ -1,6 +1,7 @@
 # Progress
 
 ## Done
+- README: architecture, threat model, results and demo script
 - Adversarial testing: attacks on both models, before and after retraining (docs/evidence/adversarial-summary.txt)
 - Runtime detection: Falco alerts on a shell inside the pod (docs/evidence/falco-alert.txt)
 - Monitoring: latency, errors and predictions in Grafana (docs/evidence/grafana.png)
@@ -11,10 +12,10 @@
 - Local scanning: secret, SAST, dependency and image gates, each shown to catch a planted problem (docs/evidence/scan.txt, scan-selftest.txt)
 
 ## In progress
-- README
+- Terraform on AWS
 
 ## Planned
-- Terraform on AWS, then README update
+- README update with AWS
 
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib
