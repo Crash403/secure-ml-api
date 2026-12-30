@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.responses import JSONResponse
 
+from app.metrics import instrument, record
 from app.model import load_model
 
 MAX_BODY = 16 * 1024
@@ -64,6 +65,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="secure-ml-api", lifespan=lifespan)
 app.add_middleware(BodyLimit)
+instrument(app)
 
 
 @app.get("/healthz")
@@ -74,4 +76,6 @@ def healthz():
 @app.post("/predict", response_model=PredictOut)
 def predict(payload: PredictIn, request: Request):
     prob = float(request.app.state.model.predict_proba([payload.text])[0][1])
-    return PredictOut(label="spam" if prob >= 0.5 else "ham", spam_probability=round(prob, 4))
+    label = "spam" if prob >= 0.5 else "ham"
+    record(label, prob)
+    return PredictOut(label=label, spam_probability=round(prob, 4))

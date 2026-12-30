@@ -1,0 +1,14 @@
+== up{job="api"}
+  api 1
+== sum by (status) (api_requests_total)
+  200 524
+  413 0
+  422 26
+  500 0
+== sum by (label) (api_predictions_total)
+  spam 262
+  ham 262
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       2.0Gi       5.6Gi        22Mi       2.3Gi       7.7Gi
+Terminated                 minikube kubectl -- "$@"
+Terminated                 minikube kubectl -- "$@"
