@@ -1,0 +1,40 @@
+{
+  "test_size": 1032,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "sklearn_clean": {
+    "clean_f1": 0.9237,
+    "spam_caught": 121,
+    "asr_homoglyph": 0.2397,
+    "asr_typo": 0.1074,
+    "asr_spacing": 0.1074
+  },
+  "distilbert_clean": {
+    "clean_f1": 0.9653,
+    "spam_caught": 125,
+    "asr_homoglyph": 0.248,
+    "asr_typo": 0.04,
+    "asr_spacing": 0.248,
+    "epoch_seconds": [
+      15.4,
+      10.3
+    ]
+  },
+  "sklearn_adversarial": {
+    "clean_f1": 0.9202,
+    "spam_caught": 121,
+    "asr_homoglyph": 0.0826,
+    "asr_typo": 0.0248,
+    "asr_spacing": 0.0826
+  },
+  "distilbert_adversarial": {
+    "clean_f1": 0.9421,
+    "spam_caught": 114,
+    "asr_homoglyph": 0.0175,
+    "asr_typo": 0.0175,
+    "asr_spacing": 0.0614,
+    "epoch_seconds": [
+      27.0,
+      27.0
+    ]
+  }
+}
