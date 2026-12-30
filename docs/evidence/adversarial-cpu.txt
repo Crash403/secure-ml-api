@@ -1,19 +1,19 @@
-Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 2929.78it/s]
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 2983.68it/s]
 [transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert/distilbert-base-uncased
 Key                     | Status     | 
 ------------------------+------------+-
-vocab_transform.bias    | UNEXPECTED | 
 vocab_projector.bias    | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
 vocab_layer_norm.bias   | UNEXPECTED | 
 vocab_layer_norm.weight | UNEXPECTED | 
 vocab_transform.weight  | UNEXPECTED | 
-classifier.weight       | MISSING    | 
 classifier.bias         | MISSING    | 
-pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
 pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-  epoch 1: 179.8s on cpu
-CPU one epoch: 179.8s
+  epoch 1: 180.7s on cpu
+CPU one epoch: 180.7s {'batch_size': 32, 'dtype': 'torch.float32'}

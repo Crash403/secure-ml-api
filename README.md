@@ -112,9 +112,11 @@ Spam that gets through, out of 128 test messages (missed unaltered, plus caught 
 
 Retraining the TF-IDF model made it much harder to fool without missing more unaltered spam. DistilBERT's low attack success after retraining came partly at the cost of missing more spam. Evidence: [summary](docs/evidence/adversarial-summary.txt), [full results](docs/evidence/adversarial.json).
 
-One epoch of DistilBERT: 179.8 s on a Ryzen 7 7700X, 15.4 s on an RTX 5060 ([CPU log](docs/evidence/adversarial-cpu.txt), [GPU log](docs/evidence/adversarial.txt)).
+One epoch of DistilBERT on the clean data (batch size 32, float32): 180.7 s on a Ryzen 7 7700X, 11.5 s on an RTX 5060 ([CPU log](docs/evidence/adversarial-cpu.txt), [GPU log](docs/evidence/adversarial.txt)). Peak GPU memory used by PyTorch in training: 2078 MiB allocated, 2630 MiB reserved.
 
-Limits: one run; fixed attacks that do not adapt to the model; retraining used the same attack types as the test.
+Both retrained models are saved in `models/adversarial/`, which is not in Git. [Their checksums](docs/evidence/adversarial-models.sha256) identify the exact files.
+
+Limits: one random seed (a repeat run gave the same scores); fixed attacks that do not adapt to the model; retraining used the same attack types as the test.
 
 ## Threat model
 

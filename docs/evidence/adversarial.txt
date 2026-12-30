@@ -1,47 +1,47 @@
 sklearn, clean training
 distilbert, clean training
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 2996.57it/s]
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights:  40%|████      | 40/100 [00:00<00:00, 345.36it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 577.94it/s]
 [transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert/distilbert-base-uncased
 Key                     | Status     | 
 ------------------------+------------+-
-vocab_layer_norm.bias   | UNEXPECTED | 
 vocab_projector.bias    | UNEXPECTED | 
 vocab_transform.bias    | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
 vocab_transform.weight  | UNEXPECTED | 
 vocab_layer_norm.weight | UNEXPECTED | 
-classifier.weight       | MISSING    | 
 pre_classifier.weight   | MISSING    | 
-classifier.bias         | MISSING    | 
 pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+classifier.weight       | MISSING    | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  5.00it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:01,  4.89it/s]Fetching 8 files: 100%|██████████| 8/8 [00:32<00:00,  4.87s/it]Fetching 8 files: 100%|██████████| 8/8 [00:32<00:00,  4.10s/it]
-  epoch 1: 15.4s on cuda
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1939.23it/s]
+  epoch 1: 11.5s on cuda
   epoch 2: 10.3s on cuda
 sklearn, adversarial training
 distilbert, adversarial training
-Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 2954.73it/s]
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 2940.75it/s]
 [transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert/distilbert-base-uncased
 Key                     | Status     | 
 ------------------------+------------+-
-vocab_layer_norm.bias   | UNEXPECTED | 
 vocab_projector.bias    | UNEXPECTED | 
 vocab_transform.bias    | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
 vocab_transform.weight  | UNEXPECTED | 
 vocab_layer_norm.weight | UNEXPECTED | 
-classifier.weight       | MISSING    | 
 pre_classifier.weight   | MISSING    | 
-classifier.bias         | MISSING    | 
 pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+classifier.weight       | MISSING    | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
   epoch 1: 27.0s on cuda
-  epoch 2: 27.0s on cuda
+  epoch 2: 26.9s on cuda
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.18it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.18it/s]
 {
   "test_size": 1032,
   "gpu": "NVIDIA GeForce RTX 5060",
@@ -59,9 +59,13 @@ Notes:
     "asr_typo": 0.04,
     "asr_spacing": 0.248,
     "epoch_seconds": [
-      15.4,
+      11.5,
       10.3
-    ]
+    ],
+    "batch_size": 32,
+    "dtype": "torch.float32",
+    "peak_allocated_mib": 2069,
+    "peak_reserved_mib": 2630
   },
   "sklearn_adversarial": {
     "clean_f1": 0.9202,
@@ -78,7 +82,11 @@ Notes:
     "asr_spacing": 0.0614,
     "epoch_seconds": [
       27.0,
-      27.0
-    ]
+      26.9
+    ],
+    "batch_size": 32,
+    "dtype": "torch.float32",
+    "peak_allocated_mib": 2078,
+    "peak_reserved_mib": 2494
   }
 }
