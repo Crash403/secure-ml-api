@@ -1,6 +1,7 @@
 # Progress
 
 ## Done
+- Monitoring: latency, errors and predictions in Grafana (docs/evidence/grafana.png)
 - Kubernetes: restricted pod, NetworkPolicy shown blocking traffic (docs/evidence/kubernetes.txt)
 - CI gates: an unsafe commit was blocked (docs/evidence/ci-blocked.png)
 - Train and serve: 10 tests pass, spam F1 0.9237 (docs/evidence/tests.txt)
@@ -8,10 +9,10 @@
 - Local scanning: secret, SAST, dependency and image gates, each shown to catch a planted problem (docs/evidence/scan.txt, scan-selftest.txt)
 
 ## In progress
-- Terraform on AWS
+- Falco runtime detection
 
 ## Planned
-- monitoring, Falco, adversarial testing, README
+- Adversarial testing, README, then Terraform on AWS
 
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib

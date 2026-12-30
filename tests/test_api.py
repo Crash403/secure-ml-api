@@ -59,3 +59,11 @@ def test_rejects_untrusted_type(tmp_path):
     path.write_bytes(blob)
     with pytest.raises(UntrustedTypesFoundException):
         load_model(path, sha256(blob))  # correct hash, still refused
+
+
+def test_metrics(client):
+    client.post("/predict", json={"text": "claim your free prize"})
+    client.post("/predict", json={"text": ""})
+    body = client.get("/metrics").text
+    assert 'api_predictions_total{label="spam"}' in body
+    assert 'api_requests_total{status="422"}' in body
