@@ -1,0 +1,14 @@
+--- WITHOUT policy
+stranger -> api: REACHED 200
+api -> internet: REACHED internet
+--- WITH policy
+stranger -> api: BLOCKED URLError
+allowed  -> api: REACHED 200
+api -> internet: BLOCKED TimeoutError
+NAME                   READY   STATUS    RESTARTS   AGE
+api-5df49c4d6b-cmpg8   1/1     Running   0          3m6s
+NAME        STATUS   AGE     LABELS
+secure-ml   Active   3m19s   kubernetes.io/metadata.name=secure-ml,pod-security.kubernetes.io/enforce=restricted
+10001
+touch: cannot touch '/app/x': Read-only file system
+command terminated with exit code 1

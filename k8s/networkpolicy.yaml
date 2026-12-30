@@ -1,0 +1,27 @@
+# Block everything in and out of the namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: secure-ml
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# Then allow only labelled pods from the "clients" namespace to reach the API
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-clients
+  namespace: secure-ml
+spec:
+  podSelector:
+    matchLabels: {app: api}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: clients}
+          podSelector:
+            matchLabels: {access: api}
+      ports: [{protocol: TCP, port: 8000}]
