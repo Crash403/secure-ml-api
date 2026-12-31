@@ -7,15 +7,13 @@
 - Monitoring: latency, errors and predictions in Grafana (docs/evidence/grafana.png)
 - Kubernetes: restricted pod, NetworkPolicy shown blocking traffic (docs/evidence/kubernetes.txt)
 - CI gates: an unsafe commit was blocked (docs/evidence/ci-blocked.png)
-- Train and serve: 10 tests pass, spam F1 0.9237 (docs/evidence/tests.txt)
+- Train and serve: 11 tests pass, spam F1 0.9237 (docs/evidence/tests.txt)
 - Hardened image: non-root, read-only at run time, 592MB (docs/evidence/container.txt)
 - Local scanning: secret, SAST, dependency and image gates, each shown to catch a planted problem (docs/evidence/scan.txt, scan-selftest.txt)
 
 ## In progress
-- Terraform on AWS
 
 ## Planned
-- README update with AWS
 
 ## Decisions
 - skops + SHA-256 check, no pickle/joblib
