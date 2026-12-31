@@ -24,7 +24,7 @@ CI tests and scans the code. It does not deploy.
 
 ## Quick start
 
-Needs Linux or WSL2, [uv](https://docs.astral.sh/uv/) and Docker.
+Needs Linux or WSL2, [uv](https://docs.astral.sh/uv/) and Docker with Buildx.
 
 ```bash
 bash scripts/fetch_data.sh
